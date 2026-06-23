@@ -1,0 +1,231 @@
+/**
+ * Media Play Engine (MPE) Styles
+ */
+
+.mpe-container {
+    position: relative;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.mpe-media-wrapper {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+}
+
+.mpe-media {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.mpe-audio {
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Контролы — ПОВЕРХ видео */
+.mpe-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 70%, transparent 100%);
+    padding: 12px 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+}
+
+.mpe-container:hover .mpe-controls {
+    opacity: 1;
+}
+
+/* Для аудио — контролы всегда видны */
+.mpe-container[data-mpe-type="audio"] .mpe-controls {
+    position: relative;
+    opacity: 1;
+    background: rgba(0,0,0,0.7);
+    border-radius: 0 0 8px 8px;
+}
+
+.mpe-controls-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mpe-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.mpe-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.1);
+}
+
+.mpe-progress-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mpe-progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.mpe-progress-bar:hover {
+    height: 8px;
+}
+
+.mpe-progress-filled {
+    height: 100%;
+    background: #fff;
+    width: 0%;
+    transition: width 0.1s linear;
+    border-radius: 3px;
+}
+
+.mpe-time {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 11px;
+    font-family: monospace;
+}
+
+.mpe-volume-slider {
+    width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.mpe-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.mpe-volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.mpe-title {
+    color: #fff;
+    font-size: 13px;
+    margin-top: 6px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Плейлист */
+.mpe-playlist {
+    margin-top: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.mpe-playlist-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.mpe-playlist-item:hover {
+    background: #e9ecef;
+}
+
+.mpe-playlist-item.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.mpe-playlist-number {
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.mpe-playlist-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Полноэкранный режим */
+.mpe-container:fullscreen {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    border-radius: 0;
+}
+
+.mpe-container:fullscreen .mpe-media {
+    max-height: 100vh;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .mpe-controls {
+        padding: 8px 10px;
+    }
+    
+    .mpe-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    
+    .mpe-volume-slider {
+        width: 60px;
+    }
+    
+    .mpe-title {
+        font-size: 12px;
+    }
+}
